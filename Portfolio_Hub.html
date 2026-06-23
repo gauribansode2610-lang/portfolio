@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Portfolio Hub (50 Projects)</title>
+
+<style>
+:root{
+  --bg:#0b1220;
+  --card:rgba(255,255,255,0.06);
+  --text:#fff;
+  --muted:#9ca3af;
+  --accent:#60a5fa;
+}
+
+.light{
+  --bg:#f5f7fb;
+  --card:#fff;
+  --text:#0f172a;
+  --muted:#475569;
+  --accent:#2563eb;
+}
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:var(--bg);
+  color:var(--text);
+  transition:0.3s;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:50px 20px;
+}
+h1{color:var(--accent);}
+
+/* TOGGLE */
+.toggle{
+  position:fixed;
+  top:15px;
+  right:15px;
+  padding:10px;
+  background:var(--card);
+  border:1px solid var(--muted);
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  padding:40px;
+}
+
+.card{
+  background:var(--card);
+  padding:18px;
+  border-radius:12px;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,0.1);
+  transition:0.3s;
+}
+.card:hover{
+  transform:scale(1.05);
+  border-color:var(--accent);
+}
+.card h3{color:var(--accent);}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.8);
+}
+
+.modal-content{
+  width:90%;
+  max-width:600px;
+  margin:5% auto;
+  background:var(--bg);
+  padding:20px;
+  border-radius:12px;
+  border:1px solid var(--accent);
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:20px;
+}
+
+.section{
+  background:var(--card);
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+}
+
+.btn{
+  display:inline-block;
+  padding:10px 15px;
+  background:#25D366;
+  color:#fff;
+  text-decoration:none;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleTheme()">🌙/☀️</button>
+
+<header>
+<h1>Complete Portfolio Hub</h1>
+<p>50 Professional Websites (Full Case Study System)</p>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">❌</span>
+    <h2 id="title"></h2>
+
+    <div class="section"><b>📌 What</b><p id="what"></p></div>
+    <div class="section"><b>🎯 Need</b><p id="need"></p></div>
+    <div class="section"><b>⚙️ Tech</b><p id="tech"></p></div>
+
+    <a id="wa" class="btn" target="_blank">WhatsApp Contact</a>
+  </div>
+</div>
+
+<script>
+
+/* =========================
+   FULL 50 PROJECT DATA
+========================= */
+
+const data = {
+
+"IT Company":{
+what:"Corporate IT services website",
+need:"To get clients for software development",
+tech:"HTML, CSS, JS"
+},
+
+"Software Company":{
+what:"SaaS product website",
+need:"Sell software subscriptions",
+tech:"HTML, CSS, JS"
+},
+
+"Web Development Agency":{
+what:"Web design agency portfolio",
+need:"Client acquisition",
+tech:"HTML, CSS, JS"
+},
+
+"Digital Marketing":{
+what:"SEO & ads agency website",
+need:"Generate marketing leads",
+tech:"HTML, CSS, JS"
+},
+
+"AI Startup":{
+what:"AI product landing page",
+need:"Attract investors & users",
+tech:"HTML, CSS, JS"
+},
+
+"Cyber Security":{
+what:"Security service website",
+need:"Business protection solutions",
+tech:"HTML, CSS, JS"
+},
+
+"Cloud Computing":{
+what:"Cloud hosting platform",
+need:"Sell cloud services",
+tech:"HTML, CSS, JS"
+},
+
+"Data Analytics":{
+what:"Analytics dashboard site",
+need:"Data insights services",
+tech:"HTML, CSS, JS"
+},
+
+"CRM Software":{
+what:"Customer management system",
+need:"SaaS CRM sales",
+tech:"HTML, CSS, JS"
+},
+
+"Real Estate":{
+what:"Property listing website",
+need:"Buy/sell properties",
+tech:"HTML, CSS, JS"
+},
+
+"Construction":{
+what:"Construction company site",
+need:"Project contracts",
+tech:"HTML, CSS, JS"
+},
+
+"Architecture":{
+what:"Design studio portfolio",
+need:"Show architectural work",
+tech:"HTML, CSS, JS"
+},
+
+"Furniture":{
+what:"Furniture store website",
+need:"Online product sales",
+tech:"HTML, CSS, JS"
+},
+
+"Interior Design":{
+what:"Interior portfolio site",
+need:"Client booking",
+tech:"HTML, CSS, JS"
+},
+
+"Hotel":{
+what:"Hotel booking system",
+need:"Room reservations",
+tech:"HTML, CSS, JS"
+},
+
+"Restaurant":{
+what:"Food ordering website",
+need:"Online orders",
+tech:"HTML, CSS, JS"
+},
+
+"Cafe":{
+what:"Cafe branding site",
+need:"Menu showcase",
+tech:"HTML, CSS, JS"
+},
+
+"Bakery":{
+what:"Bakery shop website",
+need:"Cake ordering system",
+tech:"HTML, CSS, JS"
+},
+
+"Resort":{
+what:"Luxury resort booking",
+need:"Tourism bookings",
+tech:"HTML, CSS, JS"
+},
+
+"Hospital":{
+what:"Hospital management system",
+need:"Patient booking system",
+tech:"HTML, CSS, JS"
+},
+
+"Medical Clinic":{
+what:"Doctor appointment system",
+need:"Consultation booking",
+tech:"HTML, CSS, JS"
+},
+
+"Dental Clinic":{
+what:"Dental service website",
+need:"Patient appointments",
+tech:"HTML, CSS, JS"
+},
+
+"Pharmacy":{
+what:"Medicine store website",
+need:"Online medicine info/sales",
+tech:"HTML, CSS, JS"
+},
+
+"Diagnostic Center":{
+what:"Lab testing website",
+need:"Test booking",
+tech:"HTML, CSS, JS"
+},
+
+"Gym":{
+what:"Fitness center website",
+need:"Membership sales",
+tech:"HTML, CSS, JS"
+},
+
+"Yoga Studio":{
+what:"Yoga class booking site",
+need:"Session scheduling",
+tech:"HTML, CSS, JS"
+},
+
+"Beauty Salon":{
+what:"Salon service booking",
+need:"Customer appointments",
+tech:"HTML, CSS, JS"
+},
+
+"Spa":{
+what:"Spa relaxation booking site",
+need:"Customer bookings",
+tech:"HTML, CSS, JS"
+},
+
+"Fitness Trainer":{
+what:"Personal trainer website",
+need:"Client coaching",
+tech:"HTML, CSS, JS"
+},
+
+"School":{
+what:"School website",
+need:"Admissions info",
+tech:"HTML, CSS, JS"
+},
+
+"College":{
+what:"College portal site",
+need:"Admissions & info",
+tech:"HTML, CSS, JS"
+},
+
+"Coaching Institute":{
+what:"Exam coaching site",
+need:"Student enrollment",
+tech:"HTML, CSS, JS"
+},
+
+"Online Course Platform":{
+what:"E-learning platform",
+need:"Sell online courses",
+tech:"HTML, CSS, JS"
+},
+
+"Travel Agency":{
+what:"Tour booking website",
+need:"Travel packages",
+tech:"HTML, CSS, JS"
+},
+
+"Car Rental":{
+what:"Vehicle rental system",
+need:"Car booking",
+tech:"HTML, CSS, JS"
+},
+
+"Logistics":{
+what:"Delivery service website",
+need:"Shipment tracking",
+tech:"HTML, CSS, JS"
+},
+
+"Photography":{
+what:"Photo portfolio site",
+need:"Client booking",
+tech:"HTML, CSS, JS"
+},
+
+"Event Management":{
+what:"Event planning website",
+need:"Event bookings",
+tech:"HTML, CSS, JS"
+},
+
+"Fashion Boutique":{
+what:"Fashion store website",
+need:"Clothing sales",
+tech:"HTML, CSS, JS"
+},
+
+"Jewellery Shop":{
+what:"Jewellery store website",
+need:"Gold & diamond sales",
+tech:"HTML, CSS, JS"
+},
+
+"Clothing Brand":{
+what:"Fashion brand website",
+need:"Brand marketing",
+tech:"HTML, CSS, JS"
+},
+
+"Electronics Store":{
+what:"Gadget store website",
+need:"Online electronics sales",
+tech:"HTML, CSS, JS"
+},
+
+"Automobile Showroom":{
+what:"Car showroom website",
+need:"Vehicle sales leads",
+tech:"HTML, CSS, JS"
+},
+
+"Finance Company":{
+what:"Loan & finance services",
+need:"Financial leads",
+tech:"HTML, CSS, JS"
+},
+
+"Insurance Company":{
+what:"Insurance services site",
+need:"Policy sales",
+tech:"HTML, CSS, JS"
+},
+
+"Law Firm":{
+what:"Legal consultancy website",
+need:"Client cases",
+tech:"HTML, CSS, JS"
+},
+
+"NGO":{
+what:"Donation website",
+need:"Collect donations",
+tech:"HTML, CSS, JS"
+},
+
+"Solar Energy Company":{
+what:"Solar solutions website",
+need:"Sell solar systems",
+tech:"HTML, CSS, JS"
+},
+
+"Portfolio Hub":{
+what:"Developer portfolio system",
+need:"Show all projects",
+tech:"HTML, CSS, JS"
+}
+
+};
+
+/* GRID */
+const grid = document.getElementById("grid");
+
+grid.innerHTML = Object.keys(data).map(p=>`
+<div class="card" onclick="openModal('${p}')">
+<h3>${p}</h3>
+<p>Click for details</p>
+</div>
+`).join("");
+
+/* MODAL */
+function openModal(name){
+document.getElementById("modal").style.display="block";
+document.getElementById("title").innerText=name;
+
+let d=data[name];
+document.getElementById("what").innerText=d.what;
+document.getElementById("need").innerText=d.need;
+document.getElementById("tech").innerText=d.tech;
+
+document.getElementById("wa").href=
+"https://wa.me/919999999999?text=" +
+encodeURIComponent("I want website like " + name);
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+function toggleTheme(){
+document.body.classList.toggle("light");
+}
+
+window.onclick=function(e){
+if(e.target==document.getElementById("modal")){
+closeModal();
+}
+}
+
+</script>
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- About -->
+    <div class="footer-box">
+      <h2>Portfolio Hub</h2>
+      <p>
+        A professional collection of 50 industry-level websites built using HTML, CSS & JavaScript.
+        Designed for freelancing, agency showcase, and client acquisition.
+      </p>
+    </div>
+
+    
+    <!-- Services -->
+    <div class="footer-box">
+      <h3>Industries Covered</h3>
+      <a>IT & Software</a>
+      <a>Healthcare</a>
+      <a>Education</a>
+      <a>Real Estate</a>
+      <a>E-commerce</a>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>📍 India</p>
+      <p>📧 portfoliohub@gmail.com</p>
+      <p>📞 +91 99999 99999</p>
+
+      <a class="whatsapp-footer" 
+         href="https://wa.me/919999999999?text=Hello, I want a website like your portfolio projects"
+         target="_blank">
+        💬 WhatsApp Me
+      </a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Portfolio Hub | Built with HTML, CSS & JavaScript</p>
+  </div>
+
+</footer>
+
+</body>
+</html>
